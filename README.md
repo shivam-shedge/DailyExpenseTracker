@@ -31,8 +31,7 @@ Clean and simple user interface with a white and green color theme.
 
 ### Main Dashboard
 
-![Daily Expense Tracker Dashboard](screenshots/dashboard.png)
-
+!![Daily Expense Tracker Dashboard](screenshots/dashboard.jpeg)
 ## 🚀 Installation
 
 1. Clone this repository.
