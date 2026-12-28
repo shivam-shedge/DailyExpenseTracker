@@ -27,6 +27,11 @@ A simple and user-friendly Android application built using Java and Room Databas
 ## 🎨 App Design
 
 Clean and simple user interface with a white and green color theme.
+## 📸 App Screenshot
+
+### Main Dashboard
+
+![Daily Expense Tracker Dashboard](screenshots/dashboard.png)
 
 ## 🚀 Installation
 
