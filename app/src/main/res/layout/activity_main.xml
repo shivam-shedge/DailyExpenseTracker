@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F8F5">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Daily Expense Tracker"
+            android:textColor="#173B2B"
+            android:textSize="25sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Manage your money wisely"
+            android:textColor="#718078"
+            android:textSize="14sp"
+            android:layout_marginTop="5dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="170dp"
+            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:padding="22dp"
+            android:layout_marginTop="25dp"
+            android:background="#15965B">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TOTAL SPENT"
+                android:textColor="#E2F8EA"
+                android:textSize="14sp"/>
+
+            <TextView
+                android:id="@+id/txtTotal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="₹0.00"
+                android:textColor="#FFFFFF"
+                android:textSize="36sp"
+                android:textStyle="bold"
+                android:layout_marginTop="10dp"/>
+
+            <TextView
+                android:id="@+id/txtMonth"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="This month"
+                android:textColor="#E2F8EA"
+                android:textSize="14sp"/>
+
+        </LinearLayout>
+
+        <!-- Monthly Budget Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginTop="15dp"
+            android:background="#FFFFFF">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Monthly Budget"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#173B2B"/>
+
+            <TextView
+                android:id="@+id/txtBudgetAmount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Budget: ₹0.00"
+                android:textSize="16sp"
+                android:layout_marginTop="12dp"
+                android:textColor="#333333"/>
+
+            <TextView
+                android:id="@+id/txtBudgetSpent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Spent: ₹0.00"
+                android:textSize="16sp"
+                android:layout_marginTop="8dp"
+                android:textColor="#333333"/>
+
+            <TextView
+                android:id="@+id/txtBudgetRemaining"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Remaining: ₹0.00"
+                android:textSize="16sp"
+                android:layout_marginTop="8dp"
+                android:textColor="#15965B"/>
+
+            <ProgressBar
+                android:id="@+id/budgetProgress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:layout_marginTop="15dp"
+                android:max="100"
+                android:progress="0"
+                android:progressTint="#15965B"
+                android:progressBackgroundTint="#E1EDE5"/>
+
+            <Button
+                android:id="@+id/btnSetBudget"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Set Monthly Budget"
+                android:layout_marginTop="12dp"/>
+
+        </LinearLayout>
+
+
+        <Button
+            android:id="@+id/btnAddExpense"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:text="+  Add Expense"
+            android:textSize="17sp"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#15965B"
+            android:layout_marginTop="25dp"/>
+
+        <Button
+            android:id="@+id/btnMonthlyReport"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="View Monthly Report"
+            android:textSize="16sp"
+            android:textAllCaps="false"
+            android:textColor="#15965B"
+            android:backgroundTint="#DDF3E5"
+            android:layout_marginTop="12dp"/>
+        <Button
+            android:id="@+id/btnReminderSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Daily Reminder Settings"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="#15965B"
+            android:textColor="#FFFFFF"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Category-wise Summary"
+            android:textColor="#173B2B"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="30dp"/>
+
+        <LinearLayout
+            android:id="@+id/categorySummaryContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="15dp"
+            android:background="#FFFFFF"
+            android:layout_marginTop="12dp"/>
+
+        <EditText
+            android:id="@+id/etSearchExpense"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Search expenses..."
+            android:padding="12dp"
+            android:singleLine="true"
+            android:inputType="text"
+            android:background="#FFFFFF"
+            android:layout_marginTop="15dp"
+            android:layout_marginBottom="10dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Recent Expenses"
+            android:textColor="#173B2B"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="30dp"/>
+
+        <LinearLayout
+            android:id="@+id/expenseContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="12dp"/>
+
+    </LinearLayout>
+
+</ScrollView>
