@@ -12,6 +12,8 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.pm.PackageManager;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatDelegate;
 
 import androidx.core.app.NotificationCompat;
 
@@ -32,6 +34,10 @@ import java.util.ArrayList;
 
 
 public class MainActivity extends AppCompatActivity {
+    private boolean isDarkMode() {
+        return getSharedPreferences("AppSettings", MODE_PRIVATE)
+                .getBoolean("dark_mode", false);
+    }
     private boolean eightyPercentAlertSent = false;
     private boolean hundredPercentAlertSent = false;
 
@@ -54,6 +60,17 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
+        boolean darkMode = getSharedPreferences(
+                "AppSettings", MODE_PRIVATE
+        ).getBoolean("dark_mode", false);
+
+        AppCompatDelegate.setDefaultNightMode(
+                darkMode
+                        ? AppCompatDelegate.MODE_NIGHT_YES
+                        : AppCompatDelegate.MODE_NIGHT_NO
+        );
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         etSearchExpense = findViewById(R.id.etSearchExpense);
@@ -79,32 +96,75 @@ public class MainActivity extends AppCompatActivity {
                 "monthlyBudgetPaise",
                 0
         );
+        TextView btnDarkMode = findViewById(R.id.btnDarkMode);
+        btnDarkMode.setOnClickListener(v -> {
 
-        btnAdd.setOnClickListener(v -> showAddExpenseDialog());
+            boolean currentMode = getSharedPreferences(
+                    "AppSettings", MODE_PRIVATE
+            ).getBoolean("dark_mode", false);
 
-        Button btnMonthlyReport = findViewById(R.id.btnMonthlyReport);
+            boolean newMode = !currentMode;
 
-        btnMonthlyReport.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this,
-                    MonthlyReportActivity.class);
-            startActivity(intent);
-        });
-        // Reminder Settings Button
-        Button btnReminderSettings =
-                findViewById(R.id.btnReminderSettings);
+            getSharedPreferences("AppSettings", MODE_PRIVATE)
+                    .edit()
+                    .putBoolean("dark_mode", newMode)
+                    .apply();
 
-        btnReminderSettings.setOnClickListener(v -> {
-
-            Intent intent = new Intent(
-                    MainActivity.this,
-                    ReminderSettingsActivity.class
+            AppCompatDelegate.setDefaultNightMode(
+                    newMode
+                            ? AppCompatDelegate.MODE_NIGHT_YES
+                            : AppCompatDelegate.MODE_NIGHT_NO
             );
+        });
 
-            startActivity(intent);
+        TextView btnMenu = findViewById(R.id.btnMenu);
+
+        btnMenu.setOnClickListener(v -> {
+
+            PopupMenu popupMenu = new PopupMenu(MainActivity.this, btnMenu);
+
+            popupMenu.getMenu().add("📊  Monthly Report");
+            popupMenu.getMenu().add("🔔  Daily Reminder Settings");
+            popupMenu.getMenu().add("ℹ️  About App");
+
+            popupMenu.setOnMenuItemClickListener(item -> {
+
+                String selected = item.getTitle().toString();
+
+                if (selected.contains("Monthly Report")) {
+
+                    Intent intent = new Intent(
+                            MainActivity.this, MonthlyReportActivity.class);
+                    startActivity(intent);
+
+                } else if (selected.contains("Daily Reminder Settings")) {
+
+                    Intent intent = new Intent(
+                            MainActivity.this, ReminderSettingsActivity.class);
+                    startActivity(intent);
+
+                } else if (selected.contains("About App")) {
+
+                    new AlertDialog.Builder(MainActivity.this)
+                            .setTitle("Daily Expense Tracker")
+                            .setMessage(
+                                    "Version: 1.0\n\n" +
+                                            "A simple application to manage daily expenses, " +
+                                            "track monthly budgets and monitor spending.\n\n" +
+                                            "Developer: Shivam Shedge\n\n" +
+                                            "Built using Java, Android Studio and Room Database."
+                            )
+                            .setPositiveButton("OK", null)
+                            .show();
+                }
+
+                return true;
+            });
+
+            popupMenu.show();
         });
 
         Button btnSetBudget = findViewById(R.id.btnSetBudget);
-
         btnSetBudget.setOnClickListener(v -> showSetBudgetDialog());
 
 // Search Listener
@@ -123,8 +183,7 @@ public class MainActivity extends AppCompatActivity {
                     }
 
                     @Override
-                    public void afterTextChanged(
-                            android.text.Editable s) {
+                    public void afterTextChanged(android.text.Editable s) {
                     }
                 });
 
@@ -468,12 +527,22 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
+
     private void addExpenseRow(Expense expense) {
+
+        boolean darkMode = (getResources().getConfiguration().uiMode
+                & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+                == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+
+        int cardColor = darkMode ? 0xFF1E2B24 : 0xFFFFFFFF;
+        int titleColor = darkMode ? 0xFFFFFFFF : 0xFF173B2B;
+        int secondaryColor = darkMode ? 0xFFB0BDB4 : 0xFF718078;
+        int amountColor = 0xFF15965B;
 
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.VERTICAL);
         row.setPadding(18, 16, 18, 16);
-        row.setBackgroundColor(0xFFFFFFFF);
+        row.setBackgroundColor(cardColor);
 
         LinearLayout.LayoutParams params =
                 new LinearLayout.LayoutParams(
@@ -487,7 +556,7 @@ public class MainActivity extends AppCompatActivity {
         TextView title = new TextView(this);
         title.setText(expense.category);
         title.setTextSize(17);
-        title.setTextColor(0xFF173B2B);
+        title.setTextColor(titleColor);
         title.setTypeface(null, 1);
 
         TextView amount = new TextView(this);
@@ -497,14 +566,14 @@ public class MainActivity extends AppCompatActivity {
                 expense.amountPaise / 100.0
         ));
         amount.setTextSize(18);
-        amount.setTextColor(0xFF15965B);
+        amount.setTextColor(amountColor);
 
         TextView note = new TextView(this);
         note.setText(expense.note == null ||
                 expense.note.isEmpty()
                 ? "No description" : expense.note);
         note.setTextSize(13);
-        note.setTextColor(0xFF718078);
+        note.setTextColor(secondaryColor);
 
         TextView date = new TextView(this);
         date.setText(new SimpleDateFormat(
@@ -512,7 +581,7 @@ public class MainActivity extends AppCompatActivity {
                 Locale.getDefault()
         ).format(new Date(expense.dateMillis)));
         date.setTextSize(12);
-        date.setTextColor(0xFF718078);
+        date.setTextColor(secondaryColor);
 
         row.addView(title);
         row.addView(amount);
@@ -541,6 +610,7 @@ public class MainActivity extends AppCompatActivity {
 
         expenseContainer.addView(row);
     }
+
 
     private void showEditExpenseDialog(Expense expense) {
 
